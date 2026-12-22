@@ -1,0 +1,141 @@
+---
+// トップのFV（タイトル・紹介文・受付状況・3Dモチーフ）
+import HeroMotif from '../HeroMotif.astro';
+
+// 受付状況。state を変えると点の色と文言が切り替わる
+const status = {
+  state: 'available' as 'available' | 'busy' | 'closed',
+  updatedAt: '2026.12',
+};
+const statusLabel = {
+  available: 'ご依頼受付中',
+  busy: '現在立て込み中',
+  closed: 'ご依頼受付停止中',
+}[status.state];
+---
+
+<section class="hero">
+  <div class="hero-copy">
+    <h1 class="hero-title">sono's <br />portfolio</h1>
+    <p class="hero-text">名古屋市在住のWebデザイナー、<br class="sp-only" />sonoのポートフォリオです。</p>
+    <p class={`work-status work-status--${status.state}`}>
+      <span class="work-status__dot"></span>{statusLabel}<span class="work-status__sep">—</span>{status.updatedAt} 更新
+    </p>
+  </div>
+  <div class="hero-visual">
+    <HeroMotif />
+  </div>
+</section>
+
+<style>
+  .hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center;
+    gap: 24px;
+    padding-block: 96px 48px;
+  }
+
+  .hero-copy {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .hero-visual {
+    width: 100%;
+    max-width: 520px;
+    justify-self: end;
+    margin-right: -24px; /* モチーフの周りの余白の分、右に寄せる */
+  }
+
+  .hero-title {
+    margin-top: 12px;
+    font-family: var(--font-display);
+    /* Montserrat は字幅が広いので、2列レイアウトの左の列に「portfolio」が収まる大きさに */
+    font-size: clamp(50px, 6.4vw, 70px);
+    font-weight: 900;
+    letter-spacing: -0.01em;
+    line-height: 1;
+    word-break: break-all;
+  }
+
+  .hero-text {
+    margin-top: 32px;
+    font-size: 16px;
+    letter-spacing: 0.05em;
+    /* 幅が足りず折り返すときも、単語の途中では切らない */
+    word-break: auto-phrase;
+  }
+
+  /* 受付状況：バッジではなく、等幅フォントの注記のような1行で見せる。色は状態を示す点だけ */
+  .work-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    width: fit-content;
+    margin-top: 20px;
+    font-family: var(--font-mono);
+    font-size: 13px;
+    letter-spacing: 0.04em;
+    color: var(--text-sub);
+  }
+
+  .work-status__sep {
+    color: var(--text-muted);
+  }
+
+  .work-status__dot {
+    display: block;
+    flex-shrink: 0;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+  }
+
+  .work-status--available .work-status__dot {
+    background-color: #22c55e;
+    box-shadow: 0 0 0 3px rgb(34 197 94 / 20%);
+  }
+
+  .work-status--busy .work-status__dot {
+    background-color: #eab308;
+    box-shadow: 0 0 0 3px rgb(234 179 8 / 20%);
+  }
+
+  .work-status--closed .work-status__dot {
+    background-color: #ef4444;
+    box-shadow: 0 0 0 3px rgb(239 68 68 / 20%);
+  }
+
+  /* 左の列に1行で収まる幅があるときは、改行させない */
+  @media (min-width: 1000px) {
+    .hero-text {
+      white-space: nowrap;
+    }
+  }
+
+  @media (max-width: 767px) {
+    .hero {
+      grid-template-columns: 1fr;
+      gap: 8px;
+      padding-block: 72px 0;
+    }
+
+    .hero-title {
+      font-size: clamp(40px, 13vw, 56px);
+    }
+
+    .hero-text {
+      font-size: 14px;
+      line-height: 1.8;
+    }
+
+    /* モチーフの中身は横長で、正方形の枠の上下が空くので、枠ごと上下に詰める
+       （モチーフは枠の外まで描けるので、詰めても切れない） */
+    .hero-visual {
+      max-width: 360px;
+      justify-self: center;
+      margin: -24px 0 -64px;
+    }
+  }
+</style>

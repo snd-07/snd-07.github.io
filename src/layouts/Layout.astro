@@ -1,0 +1,240 @@
+---
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+
+interface Props {
+  title?: string;
+  showContact?: boolean;
+}
+const { title = "sono's portfolio", showContact = true } = Astro.props;
+---
+
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="generator" content={Astro.generator} />
+    <title>{title}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700;900&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+JP:wght@400;500;700&display=swap"
+    />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20,400,0,0&icon_names=check,mail,radio_button_checked,radio_button_unchecked&display=block"
+    />
+    <slot name="head" />
+  </head>
+  <body>
+    <Header showContact={showContact} />
+    <slot />
+    <Footer />
+  </body>
+</html>
+
+<style is:global>
+  :root {
+    /* レイアウト */
+    --container: 980px;
+
+    /* フォント：本文は IBM Plex Sans JP、見出し・ロゴの英字は Montserrat、年や小さなラベルは IBM Plex Mono */
+    --font-body: 'IBM Plex Sans JP', sans-serif;
+    --font-display: 'Montserrat', sans-serif;
+    --font-mono: 'IBM Plex Mono', 'IBM Plex Sans JP', monospace; /* 日本語は Plex Sans JP で表示 */
+
+    /* 色：無彩色＋暗いオレンジ。ベースはグレーの濃淡で、オレンジはアクセント。色は役割ごとの変数で使い分ける */
+    --bg: #f7f7f7;
+    --orange: #ff6414;
+    --accent: #c2410c; /* 線・アイコン。白と 約5.2:1 */
+    --accent-text: #c2410c; /* 色付きの文字 */
+    --button: #1f1f1f; /* お問い合わせボタンなど、押せるものの塗り（黒） */
+    --on-button: #fff;
+    --marker: var(--orange); /* 見出しの前の印など、小さな図形 */
+    --label-bg: #eeeeee;
+    --label-text: #444444;
+    --glow: #dddddd; /* FVモチーフの後ろの光 */
+    --blob-1: rgb(255 100 20 / 10%); /* すりガラスの後ろの光 */
+    --blob-2: rgb(255 198 26 / 12%);
+    --blob-3: rgb(0 179 154 / 8%);
+
+    /* 文字色。真っ黒は使わず、濃いグレーに */
+    --text: #1f1f1f;
+    --text-sub: #444444;
+    --text-muted: #6b6b6b; /* 補足の小さい文字。背景とのコントラスト比 約5:1 */
+
+    /* カード・ボタンなどの面（白の半透明＋ぼかし） */
+    --surface: rgb(255 255 255 / 55%);
+    --surface-border: 1px solid rgb(255 255 255 / 90%);
+    --surface-filter: blur(12px) saturate(160%);
+    --surface-header: rgb(255 255 255 / 38%);
+    --surface-header-filter: blur(20px) saturate(160%);
+
+    /* 影・線 */
+    --shadow-raised: 0 4px 12px rgb(0 0 0 / 7%), inset 0 1px 0 #fff;
+    --shadow-raised-hover: 0 8px 20px rgb(0 0 0 / 11%), inset 0 1px 0 #fff;
+    --shadow-raised-sm: 0 1px 4px rgb(0 0 0 / 8%);
+    --ring: inset 0 0 0 1px color-mix(in srgb, var(--accent) 55%, transparent); /* 選択中などの囲み線 */
+    --line: rgb(0 0 0 / 12%);
+  }
+
+  /* ---- リセット ---- */
+
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html,
+  body {
+    margin: 0;
+    width: 100%;
+    height: 100%;
+    overflow-x: clip;
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    touch-action: pan-x pan-y;
+  }
+
+  body {
+    font-family: var(--font-body);
+    color: var(--text);
+    letter-spacing: 0.1em;
+    font-feature-settings: 'palt';
+    line-height: inherit;
+    /* すりガラスが透けて見えるよう、背景に薄い色の光を敷く */
+    background:
+      radial-gradient(40vw 40vw at 85% 8%, var(--blob-1), transparent 70%),
+      radial-gradient(45vw 45vw at 5% 45%, var(--blob-2), transparent 70%),
+      radial-gradient(50vw 50vw at 75% 85%, var(--blob-3), transparent 70%),
+      var(--bg);
+    background-attachment: fixed;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-size: inherit;
+    font-weight: inherit;
+    margin: 0;
+  }
+
+  p,
+  blockquote,
+  dl,
+  dd,
+  figure,
+  pre {
+    margin: 0;
+  }
+
+  ul,
+  ol {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: inherit;
+  }
+
+  img,
+  svg,
+  video,
+  canvas,
+  audio,
+  iframe,
+  embed,
+  object {
+    display: block;
+    vertical-align: middle;
+  }
+
+  img,
+  video {
+    max-width: 100%;
+    height: auto;
+  }
+
+  button,
+  input,
+  optgroup,
+  select,
+  textarea {
+    font-family: inherit;
+    font-size: 100%;
+    font-weight: inherit;
+    line-height: inherit;
+    color: inherit;
+    margin: 0;
+    padding: 0;
+  }
+
+  button {
+    background-color: transparent;
+    background-image: none;
+    cursor: pointer;
+  }
+
+  /* ---- 共通のユーティリティ ---- */
+
+  /* ページの横幅（ヘッダー・フッターと同じ幅） */
+  .container {
+    width: 100%;
+    max-width: var(--container);
+    margin-inline: auto;
+    padding-inline: 16px;
+  }
+
+  /* スマホだけで改行する */
+  .sp-only {
+    display: none;
+  }
+
+  @media (max-width: 767px) {
+    .sp-only {
+      display: inline;
+    }
+  }
+
+  /* 画面には出さず、読み上げには残す */
+  /* Material Symbols のアイコン（中身の文字列がアイコン名になる） */
+  .material-symbols-rounded {
+    font-family: 'Material Symbols Rounded';
+    font-weight: normal;
+    font-style: normal;
+    line-height: 1;
+    letter-spacing: normal;
+    text-transform: none;
+    white-space: nowrap;
+    direction: ltr;
+    -webkit-font-smoothing: antialiased;
+    font-feature-settings: 'liga';
+  }
+
+  .visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+    border: 0;
+  }
+</style>

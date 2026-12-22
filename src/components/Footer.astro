@@ -1,0 +1,72 @@
+---
+const year = new Date().getFullYear();
+
+const links = [
+  { label: 'Qiita', href: 'https://qiita.com/snd-07' },
+  { label: 'note', href: 'https://note.com/snd' },
+  { label: 'GitHub', href: 'https://github.com/snd-07/' },
+  { label: 'X（旧Twitter）', href: 'https://x.com/snd_n7' },
+];
+---
+
+<footer class="container footer">
+  <p>©{year} sono</p>
+  <ul class="footer-links">
+    {
+      links.map(({ label, href }) => (
+        <li>
+          <a href={href} target="_blank" rel="noopener noreferrer">
+            {label}
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</footer>
+
+<style>
+  .footer {
+    display: flex;
+    justify-content: space-between;
+    padding-block: 24px;
+    border-top: 1px solid var(--line);
+    font-size: 12px;
+    letter-spacing: 0.02em;
+    color: var(--text-muted);
+  }
+
+  .footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+
+  .footer-links a {
+    color: var(--text-sub);
+    text-decoration: underline;
+    text-decoration-color: color-mix(in srgb, var(--text-sub) 40%, transparent);
+    text-underline-offset: 3px;
+    transition:
+      color 0.2s ease,
+      text-decoration-color 0.2s ease,
+      text-underline-offset 0.2s ease;
+  }
+
+  .footer-links a:hover {
+    color: var(--accent-text);
+    text-decoration-color: var(--accent);
+    text-underline-offset: 5px;
+  }
+
+  @media (max-width: 767px) {
+    .footer {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .footer-links {
+      gap: 12px 16px;
+    }
+  }
+</style>

@@ -1,0 +1,182 @@
+---
+// 作品の詳細ページ共通のレイアウト（タイトル・担当や期間などの情報・本文・TOPへ戻る）
+// 本文で使うクラス（.section / .section-heading / .body-text など）のスタイルもここにまとめる
+import Layout from './Layout.astro';
+
+export interface Meta {
+  label: string;
+  value: string;
+  href?: string; // あれば外部リンクにする
+}
+
+interface Props {
+  title: string; // ページの見出し
+  docTitle?: string; // ブラウザのタブに出すタイトル（省略時は見出しと同じ）
+  meta: Meta[];
+}
+
+const { title, docTitle = title, meta } = Astro.props;
+---
+
+<Layout title={`${docTitle} | sono's portfolio`}>
+  <main class="container work">
+    <h1 class="work-title">{title}</h1>
+    <dl class="meta-list">
+      {
+        meta.map(({ label, value, href }) => (
+          <div class="meta-row">
+            <dt>{label}：</dt>
+            <dd>
+              {href ? (
+                <a class="meta-link" href={href} target="_blank" rel="noopener noreferrer">
+                  {value}
+                </a>
+              ) : (
+                value
+              )}
+            </dd>
+          </div>
+        ))
+      }
+    </dl>
+
+    <slot />
+
+    <a href="/" class="back-link">TOPへ戻る</a>
+  </main>
+</Layout>
+
+<style>
+  .work {
+    margin-top: 64px;
+    padding-bottom: 120px;
+  }
+
+  .work-title {
+    font-size: 36px;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+
+  .meta-list {
+    margin-top: 56px;
+    font-size: 14px;
+    color: var(--text-muted);
+  }
+
+  .meta-row {
+    display: flex;
+    margin-top: 8px;
+  }
+
+  .meta-link {
+    text-decoration: underline;
+  }
+
+  /* ---- 本文（各ページのスロットの中身） ---- */
+
+  .work :global(.section) {
+    margin-top: 80px;
+  }
+
+  .work :global(.section-heading) {
+    font-size: 30px;
+    font-weight: 700;
+  }
+
+  .work :global(.sub-heading) {
+    margin-top: 56px;
+    font-size: 24px;
+    font-weight: 700;
+  }
+
+  .work :global(.sub-sub-heading) {
+    margin-top: 32px;
+    font-size: 20px;
+    font-weight: 700;
+  }
+
+  .work :global(.body-text) {
+    margin-top: 32px;
+    font-size: 16px;
+  }
+
+  .work :global(.body-link) {
+    text-decoration: underline;
+  }
+
+  .work :global(.section-img) {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    margin-top: 48px;
+    border-radius: 8px;
+    box-shadow: var(--shadow-raised);
+  }
+
+  .work :global(.bullet-list) {
+    margin-top: 32px;
+    padding-left: 1.5em;
+    list-style-type: disc;
+  }
+
+  .work :global(.bullet-list--nested) {
+    margin-top: 0;
+    margin-left: 16px;
+  }
+
+  .work :global(.bullet-item) {
+    margin-top: 4px;
+  }
+
+  /* 埋め込み（note・X の投稿など） */
+  .work :global(.embed) {
+    margin-top: 32px;
+  }
+
+  /* ---- TOPへ戻る ---- */
+
+  .back-link {
+    display: inline-block;
+    width: 100%;
+    margin-top: 48px;
+    padding: 14px 32px;
+    border-radius: 8px;
+    background: var(--surface);
+    border: var(--surface-border);
+    backdrop-filter: var(--surface-filter);
+    -webkit-backdrop-filter: var(--surface-filter);
+    box-shadow: var(--shadow-raised-sm);
+    text-align: center;
+    transition:
+      background-color 0.2s ease,
+      border-color 0.2s ease,
+      color 0.2s ease;
+  }
+
+  /* ホバーで黒に反転（お問い合わせボタン・カードの「→」とそろえる） */
+  .back-link:hover {
+    background: var(--button);
+    border-color: var(--button);
+    color: var(--on-button);
+  }
+
+  @media (min-width: 768px) {
+    .work {
+      margin-top: 100px;
+      padding-bottom: 208px;
+    }
+
+    .work-title {
+      font-size: 60px;
+    }
+
+    .work :global(.section-heading) {
+      font-size: 36px;
+    }
+
+    .back-link {
+      width: auto;
+    }
+  }
+</style>

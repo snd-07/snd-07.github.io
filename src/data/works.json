@@ -1,0 +1,209 @@
+[
+  {
+    "title": "プログラミング教室 Re:ProS",
+    "href": "/repros.html",
+    "image": "repros/thumbnail.png",
+    "label": "クライアントワーク",
+    "year": "2024",
+    "description": "愛知県豊川市のプログラミング教室のLPをデザイン・コーディングしました。",
+    "tags": [
+      "Webデザイン",
+      "コーディング"
+    ]
+  },
+  {
+    "title": "あついよアラート",
+    "href": "/atsuiyo.html",
+    "image": "atsuiyo/thumbnail.png",
+    "label": "共同制作",
+    "year": "2024",
+    "description": "SPAJAM2024にて、子供やペットの体調管理アプリのデザイン・スタイリングを担当しました。",
+    "tags": [
+      "アプリデザイン",
+      "ハッカソン"
+    ]
+  },
+  {
+    "title": "みんなのスタディ",
+    "href": "/minstudy.html",
+    "image": "minStudy/thumbnail.png",
+    "label": "共同制作",
+    "year": "2019",
+    "description": "クイズで学べるWebサービス。UIデザインからReact実装まで担当しました。",
+    "tags": [
+      "Webデザイン",
+      "コーディング"
+    ]
+  },
+  {
+    "title": "AIが作るデザインを「うちのサイトっぽく」するためにやっていること",
+    "href": "https://qiita.com/snd-07/items/92e6532a171038ed7b1b",
+    "image": "blogs/qiita_10.jpg",
+    "label": "寄稿記事",
+    "year": "2026",
+    "description": "AIが生成するデザインを自社サイトのトンマナに寄せるために、実際に取り組んでいる工夫をまとめました。",
+    "tags": [
+      "AI",
+      "UIデザイン",
+      "デザインプロセス"
+    ]
+  },
+  {
+    "title": "【検証】AIが作ったSVG、そのままデザインに使える？",
+    "href": "https://qiita.com/snd-07/items/e441c6f18e795171b676",
+    "image": "blogs/qiita_09.jpg",
+    "label": "寄稿記事",
+    "year": "2026",
+    "description": "修正しやすいSVG素材をAIに作ってもらい、実際のデザインに使える品質かを検証しました。",
+    "tags": [
+      "AI",
+      "ビジュアルデザイン"
+    ]
+  },
+  {
+    "title": "AIへのデザイン指示、どこまで通じる？【自分の赤ペンを分析してみた】",
+    "href": "https://qiita.com/snd-07/items/d8620c337aa5def62e82",
+    "image": "blogs/qiita_08.jpg",
+    "label": "寄稿記事",
+    "year": "2026",
+    "description": "AIとの会話ログから自分の修正依頼（赤ペン）のクセを分析し、伝わる指示・伝わらない指示を整理しました。",
+    "tags": [
+      "AI",
+      "デザインプロセス"
+    ]
+  },
+  {
+    "title": "AIでバナーやサムネを作るなら、コードで組んでもらおう",
+    "href": "https://qiita.com/snd-07/items/7e0e09b1f0eaa11bbfe1",
+    "image": "blogs/qiita_07.jpg",
+    "label": "寄稿記事",
+    "year": "2026",
+    "description": "バナー制作を画像生成AIとHTML/CSSで比較し、コードで組んでもらうメリットを解説しました。",
+    "tags": [
+      "AI",
+      "ビジュアルデザイン",
+      "コーディング"
+    ]
+  },
+  {
+    "title": "SCSS、今も必要？ 「とりあえずSCSS」派が考え直してみた【CSS】",
+    "href": "https://qiita.com/snd-07/items/5818e898598626bfd867",
+    "image": "blogs/qiita_06.jpg",
+    "label": "寄稿記事",
+    "year": "2026",
+    "description": "ネイティブCSSの進化を踏まえて、今でもSCSSを使う必要があるのかを改めて考えました。",
+    "tags": [
+      "CSS",
+      "コーディング"
+    ]
+  },
+  {
+    "title": "【レスポンシブデザイン】2パターンで終わらせない。デザイン＋実装の調整術",
+    "href": "https://qiita.com/snd-07/items/e86d43a4acdfa2284e37",
+    "image": "blogs/qiita_05.jpg",
+    "label": "寄稿記事",
+    "year": "2026",
+    "description": "デスクトップとモバイルの間の画面幅も意識した、レスポンシブデザインの考え方と実装の調整方法をまとめました。",
+    "tags": [
+      "UIデザイン",
+      "CSS",
+      "コーディング"
+    ]
+  },
+  {
+    "title": "AIコーディング、何も決めずに頼んだらこうなった",
+    "href": "https://qiita.com/snd-07/items/3d4f6afe4129bbc3af6c",
+    "image": "blogs/qiita_04.jpg",
+    "label": "寄稿記事",
+    "year": "2026",
+    "description": "デザインだけ渡して何も決めずにAIにコーディングを頼んだらどうなるかを試し、事前に決めておくべきことを考えました。",
+    "tags": [
+      "AI",
+      "コーディング"
+    ]
+  },
+  {
+    "title": "歴史あるプロダクトとの付き合い方 〜デザイン負債解消の手引き〜",
+    "href": "https://qiita.com/snd-07/items/ad3226432815bbda5afc",
+    "image": "blogs/qiita_03.png",
+    "label": "寄稿記事",
+    "year": "2024",
+    "description": "歴史あるプロダクトのデザイン負債と向き合うための考え方と、解消へのアプローチをまとめました。",
+    "tags": [
+      "デザイン論",
+      "UIデザイン",
+      "デザインプロセス"
+    ]
+  },
+  {
+    "title": "オレンジ色とコントラスト比【アクセシビリティ】",
+    "href": "https://qiita.com/snd-07/items/39388d5fd4bab10c0ee9",
+    "image": "blogs/qiita_02.png",
+    "label": "寄稿記事",
+    "year": "2024",
+    "description": "オレンジ色はコントラスト比の確保が難しい色。アクセシビリティの観点から実際に検証しました。",
+    "tags": [
+      "アクセシビリティ",
+      "UIデザイン"
+    ]
+  },
+  {
+    "title": "【全ブラウザ対応】CSSコンテナクエリって何？",
+    "href": "https://qiita.com/snd-07/items/4eb004cbcd71f25d2afb",
+    "image": "blogs/qiita_01.png",
+    "label": "寄稿記事",
+    "year": "2023",
+    "description": "CSSコンテナクエリが全ブラウザで使えるようになったタイミングで、仕様の解説・利用場面について解説しました。",
+    "tags": [
+      "CSS",
+      "コーディング"
+    ]
+  },
+  {
+    "title": "デザインのパターン出しのコツ",
+    "href": "https://note.com/snd/n/na6c73d4a6b4d",
+    "image": "blogs/note_03.png",
+    "label": "寄稿記事",
+    "year": "2024",
+    "description": "デザイン案を複数パターン考えるときに意識していること・効率よく発散するためのコツをまとめました。",
+    "tags": [
+      "デザインプロセス",
+      "ビジュアルデザイン"
+    ]
+  },
+  {
+    "title": "いいデザインのために「アフォーダンス」と「シグニファイア」を理解したい",
+    "href": "https://note.com/snd/n/n7f2e131cd983",
+    "image": "blogs/note_01.png",
+    "label": "寄稿記事",
+    "year": "2023",
+    "description": "ユーザーが直感的に使えるデザインを作るうえで欠かせない「アフォーダンス」と「シグニファイア」の概念を整理しました。",
+    "tags": [
+      "デザイン論",
+      "UIデザイン"
+    ]
+  },
+  {
+    "title": "「みんなではじめるデザイン批評」がデザイナー必読本すぎた①",
+    "href": "https://note.com/snd/n/nbda0c5c7a35a",
+    "image": "blogs/note_02.png",
+    "label": "寄稿記事",
+    "year": "2023",
+    "description": "デザイン批評の文化を組織に取り入れるための一冊「みんなではじめるデザイン批評」の内容をレビューしました。",
+    "tags": [
+      "デザイン論"
+    ]
+  },
+  {
+    "title": "アクセシビリティを考慮したグラフデザイン",
+    "href": "https://note.com/snd/n/n1dc9217e1640",
+    "image": "blogs/note_04.png",
+    "label": "寄稿記事",
+    "year": "2024",
+    "description": "色覚特性や視覚障害を持つユーザーにも伝わるグラフデザインの工夫をまとめました。",
+    "tags": [
+      "アクセシビリティ",
+      "ビジュアルデザイン"
+    ]
+  }
+]

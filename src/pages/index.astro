@@ -1,0 +1,26 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Hero from '../components/home/Hero.astro';
+import Works from '../components/home/Works.astro';
+import About from '../components/home/About.astro';
+---
+
+<Layout>
+  <main class="container home">
+    <Hero />
+    <Works />
+    <About />
+  </main>
+</Layout>
+
+<style>
+  .home {
+    margin-bottom: 128px;
+  }
+
+  @media (max-width: 767px) {
+    .home {
+      margin-bottom: 80px;
+    }
+  }
+</style>

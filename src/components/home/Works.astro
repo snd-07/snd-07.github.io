@@ -1,0 +1,203 @@
+---
+// 作品一覧（カテゴリ・タグで絞り込み）
+import works from '../../data/works.json';
+import WorkCard, { type Work } from './WorkCard.astro';
+
+const items = works as Work[];
+const categories = [...new Set(items.map((work) => work.label))];
+const tags = [...new Set(items.flatMap((work) => work.tags))];
+---
+
+<section class="works">
+  <div class="filters">
+    <div class="filter-group">
+      <p class="filter-group-label">カテゴリ</p>
+      <ul class="filter-list">
+        <li><button class="filter-btn filter-btn--category active" data-category="all">すべて</button></li>
+        {
+          categories.map((category) => (
+            <li>
+              <button class="filter-btn filter-btn--category" data-category={category}>
+                {category}
+              </button>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+    <div class="filter-group">
+      <p class="filter-group-label">タグ</p>
+      <ul class="filter-list">
+        {
+          tags.map((tag) => (
+            <li>
+              <button class="filter-btn filter-btn--tag active" data-tag={tag}>
+                #{tag}
+              </button>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </div>
+
+  <ul class="work-list" data-work-list>
+    {items.map((work) => <WorkCard work={work} />)}
+  </ul>
+</section>
+
+<script>
+  const categoryBtns = document.querySelectorAll<HTMLButtonElement>('[data-category]');
+  const tagBtns = document.querySelectorAll<HTMLButtonElement>('[data-tag]');
+  const cards = document.querySelectorAll<HTMLElement>('[data-work-list] > [data-label]');
+
+  let activeCategory = 'all';
+  const activeTags = new Set([...tagBtns].map((btn) => btn.dataset.tag!));
+
+  function applyFilter() {
+    cards.forEach((card) => {
+      const categoryMatch = activeCategory === 'all' || card.dataset.label === activeCategory;
+      const cardTags = card.dataset.tags?.split(',').filter(Boolean) ?? [];
+      const tagMatch = activeTags.size === 0 || cardTags.some((tag) => activeTags.has(tag));
+      card.hidden = !(categoryMatch && tagMatch);
+    });
+  }
+
+  categoryBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      activeCategory = btn.dataset.category!;
+      categoryBtns.forEach((b) => b.classList.toggle('active', b === btn));
+      applyFilter();
+    });
+  });
+
+  tagBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const tag = btn.dataset.tag!;
+      const isActive = !activeTags.has(tag);
+      if (isActive) activeTags.add(tag);
+      else activeTags.delete(tag);
+      btn.classList.toggle('active', isActive);
+      applyFilter();
+    });
+  });
+</script>
+
+<style>
+  .filters {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 52px;
+  }
+
+  .filter-group {
+    display: grid;
+    grid-template-columns: 48px 1fr;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .filter-group-label {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.06em;
+    color: var(--text-muted);
+  }
+
+  .filter-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .filter-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px 12px;
+    border-radius: 999px;
+    background: var(--surface);
+    border: var(--surface-border);
+    backdrop-filter: var(--surface-filter);
+    -webkit-backdrop-filter: var(--surface-filter);
+    box-shadow: var(--shadow-raised-sm);
+    font-size: 12px;
+    color: var(--text-sub);
+    transition:
+      box-shadow 0.2s ease,
+      color 0.2s ease;
+  }
+
+  .filter-btn:hover {
+    color: var(--accent-text);
+  }
+
+  /* 選択中はアクセントの線で囲む */
+  .filter-btn.active {
+    color: var(--accent-text);
+    box-shadow: var(--ring);
+  }
+
+  /* 先頭のアイコン（Material Symbols）。カテゴリはラジオボタン、タグはチェック */
+  .filter-btn::before {
+    flex-shrink: 0;
+    font-family: 'Material Symbols Rounded';
+    font-size: 14px;
+    font-weight: normal;
+    font-style: normal;
+    line-height: 1;
+    letter-spacing: normal;
+    text-transform: none;
+    white-space: nowrap;
+    direction: ltr;
+    -webkit-font-smoothing: antialiased;
+    font-feature-settings: 'liga';
+  }
+
+  .filter-btn--category::before {
+    content: 'radio_button_unchecked';
+    color: var(--text-muted);
+  }
+
+  .filter-btn--category.active::before {
+    content: 'radio_button_checked';
+    color: var(--accent);
+  }
+
+  .filter-btn--tag.active::before {
+    content: 'check';
+    color: var(--accent);
+  }
+
+  .work-list {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 40px 24px;
+    margin-top: 52px;
+  }
+
+  @media (min-width: 768px) {
+    .work-list {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  @media (max-width: 767px) {
+    .filters {
+      margin-top: 32px;
+    }
+
+    .filter-group {
+      grid-template-columns: 1fr;
+    }
+
+    .filter-btn {
+      padding: 6px 12px;
+    }
+
+    .work-list {
+      gap: 24px;
+    }
+  }
+</style>
