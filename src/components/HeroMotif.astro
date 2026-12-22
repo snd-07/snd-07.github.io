@@ -1,7 +1,3 @@
----
-// ファーストビュー右側の3Dモチーフ（散らかったUIパーツが、レイアウトのグリッドにかっちり収まる）
----
-
 <div class="hero-motif" aria-hidden="true">
   <canvas class="hero-motif__canvas"></canvas>
 </div>
@@ -11,7 +7,6 @@
   const canvas = root?.querySelector<HTMLCanvasElement>('canvas');
 
   if (root && canvas) {
-    // three.js は重いので、ページの表示が落ち着いてから読み込む
     const start = () =>
       import('../scripts/motifs/ui').then(({ mountHeroMotif }) => mountHeroMotif(root, canvas));
     if ('requestIdleCallback' in window) {
@@ -25,19 +20,17 @@
 <style>
   .hero-motif {
     position: relative;
-    z-index: 1; /* 下の作品一覧の上にはみ出して重なるように */
+    z-index: 1;
     width: 100%;
     aspect-ratio: 1 / 1;
   }
 
-  /* スマホでは枠が下の絞り込みボタンに重なるので、タップを素通りさせる（ホバーの演出もスマホでは不要） */
   @media (max-width: 767px) {
     .hero-motif {
       pointer-events: none;
     }
   }
 
-  /* モチーフの後ろの、ぼんやりした丸い光 */
   .hero-motif::before {
     content: '';
     position: absolute;
@@ -47,8 +40,6 @@
     pointer-events: none;
   }
 
-  /* キャンバスは枠より上下左右に35%ずつ大きくして、モチーフが枠の外まで描けるようにする。
-     下のボタンなどを押せなくしないよう、キャンバス自体はクリックを素通りさせる */
   .hero-motif__canvas {
     position: absolute;
     inset: -35%;

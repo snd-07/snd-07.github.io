@@ -1,9 +1,6 @@
 import * as THREE from 'three';
 
-// FVモチーフの共通部分
-// （描画・カメラ・ライト・動きの周期・マウスで傾く・画面外で止める・動きを減らす設定への対応）
 
-// モチーフの色（無彩色＋アクセント）
 export const ORANGE = '#FF6414';
 export const YELLOW = '#FFC61A';
 export const TEAL = '#00B39A';
@@ -14,16 +11,13 @@ export const CHARCOAL = '#2B2B2B';
 
 export const clamp01 = (x: number) => Math.min(1, Math.max(0, x));
 
-// 最後に少しだけ行き過ぎて戻る＝カチッと止まる感じ（整理するとき）
 export const easeOutBack = (x: number, c1 = 1.4) => {
   const c3 = c1 + 1;
   return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2);
 };
 
-// ゆっくり動き出してゆっくり止まる（ほどけるとき）
 export const easeInOutCubic = (x: number) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
 
-// 見た目を毎回同じにするための固定シード乱数
 export function mulberry32(seed: number) {
   return () => {
     seed |= 0;
@@ -34,7 +28,6 @@ export function mulberry32(seed: number) {
   };
 }
 
-// 1サイクルの長さ（ms）: 散らかったまま → 整理する → 整理されたまま → ほどける
 export type Timing = { holdScatter: number; gather: number; holdAlign: number; release: number };
 
 function gatherAt(t: number, tm: Timing) {
@@ -44,15 +37,13 @@ function gatherAt(t: number, tm: Timing) {
   return 1 - (t - tm.holdScatter - tm.gather - tm.holdAlign) / tm.release;
 }
 
-// 角丸の直方体。角の近くに頂点を集めてから「内側の箱＋半径rの球面」に押し出し、
-// 法線も球面の向きから直接決めるので、面のつなぎ目に筋が出ない
 export function createRoundedBox(w: number, h: number, d: number, radius: number, segments = 20) {
   const geometry = new THREE.BoxGeometry(1, 1, 1, segments, segments, segments);
   const pos = geometry.attributes.position;
   const normal = geometry.attributes.normal;
   const half = [w / 2, h / 2, d / 2];
   const r = Math.min(radius, ...half);
-  const flatShare = 0.4; // 平らな部分に使う頂点の割合（残りを角の丸みに使う）
+  const flatShare = 0.4;
   const v = new THREE.Vector3();
   const core = new THREE.Vector3();
   const n = new THREE.Vector3();
@@ -93,23 +84,22 @@ export function matte(color: string) {
   return m;
 }
 
-// 散らかった位置・向き・大きさ → 整理された位置へ動くパーツ
 export type Piece = {
   obj: THREE.Object3D;
   aligned: THREE.Vector3;
   scattered: THREE.Vector3;
   scatterRot: THREE.Vector3;
   messyScale: number;
-  delay: number; // 0〜maxDelay。小さいものから先に整理される
+  delay: number;
   phase: number;
 };
 
 export type MotifState = {
   time: number;
   dt: number;
-  gather: number; // 0: 散らかっている 〜 1: 整理された
-  releasing: boolean; // ほどけている途中か
-  cycleTime: number; // 1サイクルの中の経過時間（ms）
+  gather: number;
+  releasing: boolean;
+  cycleTime: number;
   timing: Timing;
 };
 
@@ -141,10 +131,10 @@ export type MotifInstance = {
 };
 
 export type MotifDef = {
-  fitRadius: number; // 枠に収めたい半径（シーンの単位）
+  fitRadius: number;
   timing: Timing;
-  messyRotation: [number, number, number]; // 散らかっているときの全体の向き
-  alignedRotation: [number, number, number]; // 整理されたときの全体の向き
+  messyRotation: [number, number, number];
+  alignedRotation: [number, number, number];
   build(group: THREE.Group, rand: () => number): MotifInstance;
 };
 
@@ -159,7 +149,6 @@ export function runMotif(root: HTMLElement, canvas: HTMLCanvasElement, def: Moti
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(30, 1, 0.1, 100);
 
-  // 色がにごらないよう、影側の光も白に近づけて全体を明るめに。明暗は主光源でつける
   scene.add(new THREE.HemisphereLight(0xffffff, 0xe8ecf2, 1.9));
   const key = new THREE.DirectionalLight(0xffffff, 1.9);
   key.position.set(4, 6, 5);
@@ -176,7 +165,7 @@ export function runMotif(root: HTMLElement, canvas: HTMLCanvasElement, def: Moti
   let hovering = false;
   let prevGather = 0;
   let releasing = false;
-  let view = reduceMotion ? 1 : 0; // 全体の向き用に、gatherをなめらかにしたもの
+  let view = reduceMotion ? 1 : 0;
   const pointer = new THREE.Vector2();
   const tilt = new THREE.Vector2();
 
@@ -191,7 +180,6 @@ export function runMotif(root: HTMLElement, canvas: HTMLCanvasElement, def: Moti
 
     motif.update({ time, dt, gather, releasing, cycleTime, timing: tm });
 
-    // 散らかっているときは斜めから、整理されると少し正面を向く
     view += (gather - view) * Math.min(1, dt / 600);
     tilt.lerp(pointer, Math.min(1, dt / 400));
     const [mx, my, mz] = def.messyRotation;
@@ -205,8 +193,6 @@ export function runMotif(root: HTMLElement, canvas: HTMLCanvasElement, def: Moti
 
   const render = () => renderer.render(scene, camera);
 
-  // キャンバスは枠（root）より大きく広げてあり、はみ出して描ける。
-  // 見た目の大きさは枠に合わせたいので、広げた倍率の分だけカメラを引く
   function resize() {
     const box = root.getBoundingClientRect();
     const { width, height } = canvas.getBoundingClientRect();
@@ -238,7 +224,6 @@ export function runMotif(root: HTMLElement, canvas: HTMLCanvasElement, def: Moti
     { passive: true },
   );
 
-  // 画面外・タブ非表示のときは止める
   let visible = true;
   let raf = 0;
   let last = 0;

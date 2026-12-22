@@ -1,8 +1,6 @@
 ---
-// トップのFV（タイトル・紹介文・受付状況・3Dモチーフ）
 import HeroMotif from '../HeroMotif.astro';
 
-// 受付状況。state を変えると点の色と文言が切り替わる
 const status = {
   state: 'available' as 'available' | 'busy' | 'closed',
   updatedAt: '2026.12',
@@ -45,13 +43,12 @@ const statusLabel = {
     width: 100%;
     max-width: 520px;
     justify-self: end;
-    margin-right: -24px; /* モチーフの周りの余白の分、右に寄せる */
+    margin-right: -24px;
   }
 
   .hero-title {
     margin-top: 12px;
     font-family: var(--font-display);
-    /* Montserrat は字幅が広いので、2列レイアウトの左の列に「portfolio」が収まる大きさに */
     font-size: clamp(50px, 6.4vw, 70px);
     font-weight: 900;
     letter-spacing: -0.01em;
@@ -63,11 +60,9 @@ const statusLabel = {
     margin-top: 32px;
     font-size: 16px;
     letter-spacing: 0.05em;
-    /* 幅が足りず折り返すときも、単語の途中では切らない */
     word-break: auto-phrase;
   }
 
-  /* 受付状況：バッジではなく、等幅フォントの注記のような1行で見せる。色は状態を示す点だけ */
   .work-status {
     display: inline-flex;
     align-items: center;
@@ -107,7 +102,6 @@ const statusLabel = {
     box-shadow: 0 0 0 3px rgb(239 68 68 / 20%);
   }
 
-  /* 左の列に1行で収まる幅があるときは、改行させない */
   @media (min-width: 1000px) {
     .hero-text {
       white-space: nowrap;
@@ -130,8 +124,6 @@ const statusLabel = {
       line-height: 1.8;
     }
 
-    /* モチーフの中身は横長で、正方形の枠の上下が空くので、枠ごと上下に詰める
-       （モチーフは枠の外まで描けるので、詰めても切れない） */
     .hero-visual {
       max-width: 360px;
       justify-self: center;

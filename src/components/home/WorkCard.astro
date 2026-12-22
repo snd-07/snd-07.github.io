@@ -1,11 +1,10 @@
 ---
-// 作品一覧のカード1枚
 import type { ImageMetadata } from 'astro';
 
 export interface Work {
   title: string;
   href: string;
-  image: string; // src/assets からの相対パス
+  image: string;
   label: string;
   year: string;
   description: string;
@@ -71,7 +70,6 @@ const isExternal = work.href.startsWith('http');
     padding: 12px 12px 0;
   }
 
-  /* 拡大したサムネイルがはみ出さないよう、角丸の枠で切り抜く */
   .card-thumb-frame {
     overflow: hidden;
     border-radius: 4px;
@@ -166,7 +164,6 @@ const isExternal = work.href.startsWith('http');
       box-shadow 0.25s ease;
   }
 
-  /* ホバー：カードは動かさず、影を少し濃くし、サムネイルが枠の中でわずかに拡大する。「→」は黒に反転 */
   .card:has(a:hover) {
     box-shadow: var(--shadow-raised-hover);
   }

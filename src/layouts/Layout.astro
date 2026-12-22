@@ -40,50 +40,43 @@ const { title = "sono's portfolio", showContact = true } = Astro.props;
 
 <style is:global>
   :root {
-    /* レイアウト */
     --container: 980px;
 
-    /* フォント：本文は IBM Plex Sans JP、見出し・ロゴの英字は Montserrat、年や小さなラベルは IBM Plex Mono */
     --font-body: 'IBM Plex Sans JP', sans-serif;
     --font-display: 'Montserrat', sans-serif;
-    --font-mono: 'IBM Plex Mono', 'IBM Plex Sans JP', monospace; /* 日本語は Plex Sans JP で表示 */
+    --font-mono: 'IBM Plex Mono', 'IBM Plex Sans JP', monospace;
 
-    /* 色：無彩色＋暗いオレンジ。ベースはグレーの濃淡で、オレンジはアクセント。色は役割ごとの変数で使い分ける */
     --bg: #f7f7f7;
     --orange: #ff6414;
-    --accent: #c2410c; /* 線・アイコン。白と 約5.2:1 */
-    --accent-text: #c2410c; /* 色付きの文字 */
-    --button: #1f1f1f; /* お問い合わせボタンなど、押せるものの塗り（黒） */
+    --accent: #c2410c;
+    --accent-text: #c2410c;
+    --button: #1f1f1f;
     --on-button: #fff;
-    --marker: var(--orange); /* 見出しの前の印など、小さな図形 */
+    --marker: var(--orange);
     --label-bg: #eeeeee;
     --label-text: #444444;
-    --glow: #dddddd; /* FVモチーフの後ろの光 */
-    --blob-1: rgb(255 100 20 / 10%); /* すりガラスの後ろの光 */
+    --glow: #dddddd;
+    --blob-1: rgb(255 100 20 / 10%);
     --blob-2: rgb(255 198 26 / 12%);
     --blob-3: rgb(0 179 154 / 8%);
 
-    /* 文字色。真っ黒は使わず、濃いグレーに */
     --text: #1f1f1f;
     --text-sub: #444444;
-    --text-muted: #6b6b6b; /* 補足の小さい文字。背景とのコントラスト比 約5:1 */
+    --text-muted: #6b6b6b;
 
-    /* カード・ボタンなどの面（白の半透明＋ぼかし） */
     --surface: rgb(255 255 255 / 55%);
     --surface-border: 1px solid rgb(255 255 255 / 90%);
     --surface-filter: blur(12px) saturate(160%);
     --surface-header: rgb(255 255 255 / 38%);
     --surface-header-filter: blur(20px) saturate(160%);
 
-    /* 影・線 */
     --shadow-raised: 0 4px 12px rgb(0 0 0 / 7%), inset 0 1px 0 #fff;
     --shadow-raised-hover: 0 8px 20px rgb(0 0 0 / 11%), inset 0 1px 0 #fff;
     --shadow-raised-sm: 0 1px 4px rgb(0 0 0 / 8%);
-    --ring: inset 0 0 0 1px color-mix(in srgb, var(--accent) 55%, transparent); /* 選択中などの囲み線 */
+    --ring: inset 0 0 0 1px color-mix(in srgb, var(--accent) 55%, transparent);
     --line: rgb(0 0 0 / 12%);
   }
 
-  /* ---- リセット ---- */
 
   *,
   *::before,
@@ -111,7 +104,6 @@ const { title = "sono's portfolio", showContact = true } = Astro.props;
     letter-spacing: 0.1em;
     font-feature-settings: 'palt';
     line-height: inherit;
-    /* すりガラスが透けて見えるよう、背景に薄い色の光を敷く */
     background:
       radial-gradient(40vw 40vw at 85% 8%, var(--blob-1), transparent 70%),
       radial-gradient(45vw 45vw at 5% 45%, var(--blob-2), transparent 70%),
@@ -190,9 +182,7 @@ const { title = "sono's portfolio", showContact = true } = Astro.props;
     cursor: pointer;
   }
 
-  /* ---- 共通のユーティリティ ---- */
 
-  /* ページの横幅（ヘッダー・フッターと同じ幅） */
   .container {
     width: 100%;
     max-width: var(--container);
@@ -200,7 +190,6 @@ const { title = "sono's portfolio", showContact = true } = Astro.props;
     padding-inline: 16px;
   }
 
-  /* スマホだけで改行する */
   .sp-only {
     display: none;
   }
@@ -211,8 +200,6 @@ const { title = "sono's portfolio", showContact = true } = Astro.props;
     }
   }
 
-  /* 画面には出さず、読み上げには残す */
-  /* Material Symbols のアイコン（中身の文字列がアイコン名になる） */
   .material-symbols-rounded {
     font-family: 'Material Symbols Rounded';
     font-weight: normal;

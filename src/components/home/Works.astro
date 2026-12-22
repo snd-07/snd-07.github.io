@@ -1,5 +1,4 @@
 ---
-// 作品一覧（カテゴリ・タグで絞り込み）
 import works from '../../data/works.json';
 import WorkCard, { type Work } from './WorkCard.astro';
 
@@ -133,13 +132,11 @@ const tags = [...new Set(items.flatMap((work) => work.tags))];
     color: var(--accent-text);
   }
 
-  /* 選択中はアクセントの線で囲む */
   .filter-btn.active {
     color: var(--accent-text);
     box-shadow: var(--ring);
   }
 
-  /* 先頭のアイコン（Material Symbols）。カテゴリはラジオボタン、タグはチェック */
   .filter-btn::before {
     flex-shrink: 0;
     font-family: 'Material Symbols Rounded';

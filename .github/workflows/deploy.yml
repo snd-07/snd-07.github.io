@@ -1,4 +1,3 @@
-# main に push すると、Astro をビルドして GitHub Pages に公開する
 name: Deploy to GitHub Pages
 
 on:

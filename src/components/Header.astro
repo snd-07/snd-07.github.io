@@ -1,6 +1,6 @@
 ---
 interface Props {
-  showContact?: boolean; // false にすると、お問い合わせボタンのない小さめのヘッダーになる
+  showContact?: boolean;
 }
 const { showContact = true } = Astro.props;
 
@@ -56,7 +56,6 @@ const CONTACT_URL =
     padding-block: 16px;
   }
 
-  /* ロゴはFVのタイトルと同じ Montserrat */
   .header-logo {
     font-family: var(--font-display);
     font-weight: 700;
@@ -71,7 +70,7 @@ const CONTACT_URL =
     border-radius: 8px;
     background: var(--button);
     color: var(--on-button);
-    border: 1px solid var(--button); /* 反転したときも輪郭が残るように */
+    border: 1px solid var(--button);
     box-shadow: var(--shadow-raised-sm);
     letter-spacing: 0.08em;
     line-height: 1;
@@ -86,7 +85,6 @@ const CONTACT_URL =
     font-size: 1.2em;
   }
 
-  /* ホバーで白黒を反転 */
   .contact-btn:hover {
     background: #fff;
     color: var(--button);
@@ -115,7 +113,6 @@ const CONTACT_URL =
       font-size: 16px;
     }
 
-    /* スマホではアイコンだけのボタンにする（文言は読み上げ用に残す） */
     .contact-btn {
       padding: 8px;
       font-size: 12px;
