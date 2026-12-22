@@ -1,0 +1,178 @@
+---
+import portrait from '../../assets/icon.jpg';
+---
+
+<section class="about" id="about">
+  <div class="about-portrait-wrap">
+    <img src={portrait.src} width={portrait.width} height={portrait.height} class="about-portrait" alt="sonoのポートレート" />
+  </div>
+
+  <div class="about-content">
+    <div class="about-section">
+      <h2 class="about-heading">自己紹介</h2>
+      <div class="about-body">
+        <h3 class="about-subheading">sono</h3>
+        <p>1996年生まれ。愛知県で暮らしています。</p>
+        <p>
+          名古屋学芸大学 メディア造形学部 デザイン学科出身。<br />在学中にビジュアルデザインを学ぶ中で、Webデザイン、サービスデザインに興味を持つように。
+        </p>
+        <p>
+          2019年に株式会社エイチームに入社し、Webデザイナーとしてのキャリアをスタート。<br />2025年に退社し、現在はさまざまなWebデザイン業務に携わっています。
+        </p>
+      </div>
+    </div>
+
+    <div class="about-section">
+      <h2 class="about-heading">得意なこと</h2>
+      <div class="about-body">
+        <h3 class="about-subheading">機能的なデザインを作ること</h3>
+        <p>使いやすさや実用性を重視したデザインが得意です。</p>
+        <p>
+          目的がスムーズに達成できる・一貫性のあるデザインを作るために、論理的に考える傾向があり、装飾や見た目のインパクトよりも、「ユーザーが迷わず目的を達成できるか」を優先して考えます。
+        </p>
+        <p>
+          一方で、イラストやグラフィカルな表現など、感覚や情緒に訴えるデザインは苦手です。自分の強みが活きるのは、「機能」と「わかりやすさ」を軸にしたデザインだと考えています。
+        </p>
+
+        <h3 class="about-subheading">デザインとコードをつなぐこと</h3>
+        <p>
+          Webデザイン・HTMLコーディング、両方を担当できます。<br />
+          そのため、「このデザインは実装したときにどう動くか」を考えながらデザインを作ることができます。
+        </p>
+        <p>
+          マークアップやスタイリングだけでなく、アコーディオンやフィルター、簡単なアニメーションなど、見た目に関わる動きの実装も行うことが可能です。<br />
+          デザインで意図した挙動や質感を、コードの部分まで自分の手で再現できるのが強みです。
+        </p>
+
+        <h3 class="about-subheading">AIが作ったものを、使えるデザインに仕上げること</h3>
+        <p>
+          デザインも実装もAIを活用して制作していますが、AIの出力をそのまま使うのではなく<br />
+          目的を達成しやすいか・一貫性があるか・実装として無理がないかという観点で判断し、<br />
+          機能するデザインに仕上げることが得意です。
+        </p>
+
+        <h3 class="about-subheading">チームのハブになること</h3>
+        <p>マーケター・デザイナー・エンジニアで協業してサイト改善を行う経験をしてきました。</p>
+        <ul class="about-list">
+          <li>それぞれの立場の要望・観点をふまえて着地を決めること</li>
+          <li>チームの共通認識が揃うよう情報の整理・見える化をすること</li>
+        </ul>
+        <p>この２つが得意です。</p>
+      </div>
+    </div>
+
+    <div class="about-section">
+      <h2 class="about-heading">大事にしていること</h2>
+      <div class="about-body">
+        <h3 class="about-subheading">プロダクトのフェーズによって「どんなデザインをするべきか？」を考えること</h3>
+        <p>
+          事業会社での新規事業・既存事業 両方の経験から、今何を大事にするべきか？バランスを取って行動することを心がけています。
+        </p>
+        <p>
+          事業の状況によって、「早く」「小さく」出すことを重要視するタイミングもあれば、妥協しないで高いクオリティでプロダクトを出すタイミングもあると考えており、どちらかが絶対的な正解ではなく、状況に応じた判断ができるように意識しています。
+        </p>
+        <p>そのために、下記を具体的に行うようにしています。</p>
+        <ul class="about-list">
+          <li>心理的柔軟性をもって対応すること</li>
+          <li>譲れないところではきちんと会話すること</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .about {
+    display: grid;
+    grid-template-columns: 230px 1fr;
+    gap: 32px;
+    margin-top: 160px;
+  }
+
+  .about-portrait {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    border-radius: 8px;
+    box-shadow: var(--shadow-raised);
+    object-fit: cover;
+    object-position: bottom;
+  }
+
+  .about-section + .about-section {
+    margin-top: 40px;
+  }
+
+  .about-heading {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 20px;
+    font-weight: 600;
+  }
+
+  .about-heading::before {
+    content: '';
+    flex-shrink: 0;
+    width: 10px;
+    height: 10px;
+    border-radius: 3px;
+    background: var(--marker);
+  }
+
+  .about-heading::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--line);
+  }
+
+  .about-body {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 12px;
+    font-size: 15px;
+    line-height: 1.75;
+    color: var(--text-sub);
+  }
+
+  .about-subheading {
+    margin-top: 8px;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--text);
+  }
+
+  .about-list {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding-left: 20px;
+    list-style: disc;
+  }
+
+  @media (max-width: 767px) {
+    .about {
+      grid-template-columns: 1fr;
+      margin-top: 112px;
+    }
+
+    .about-portrait {
+      aspect-ratio: 3 / 2;
+      object-position: center 90%;
+    }
+
+    .about-heading {
+      font-size: 18px;
+    }
+
+    .about-body {
+      font-size: 13px;
+    }
+
+    .about-body br {
+      display: none;
+    }
+  }
+</style>

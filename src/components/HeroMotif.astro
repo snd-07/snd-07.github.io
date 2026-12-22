@@ -1,0 +1,57 @@
+<div class="hero-motif" aria-hidden="true">
+  <canvas class="hero-motif__canvas"></canvas>
+</div>
+
+<script>
+  const root = document.querySelector<HTMLElement>('.hero-motif');
+  const canvas = root?.querySelector<HTMLCanvasElement>('canvas');
+
+  if (root && canvas) {
+    const start = () =>
+      import('../scripts/motifs/ui').then(({ mountHeroMotif }) => mountHeroMotif(root, canvas));
+    if ('requestIdleCallback' in window) {
+      requestIdleCallback(start, { timeout: 1500 });
+    } else {
+      setTimeout(start, 200);
+    }
+  }
+</script>
+
+<style>
+  .hero-motif {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+  }
+
+  @media (max-width: 767px) {
+    .hero-motif {
+      pointer-events: none;
+    }
+  }
+
+  .hero-motif::before {
+    content: '';
+    position: absolute;
+    inset: 4%;
+    border-radius: 50%;
+    background: radial-gradient(circle closest-side, var(--glow) 0%, color-mix(in srgb, var(--glow) 50%, transparent) 45%, transparent 100%);
+    pointer-events: none;
+  }
+
+  .hero-motif__canvas {
+    position: absolute;
+    inset: -35%;
+    display: block;
+    width: 170%;
+    height: 170%;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 1s ease;
+  }
+
+  .hero-motif:global(.is-ready) .hero-motif__canvas {
+    opacity: 1;
+  }
+</style>

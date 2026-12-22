@@ -1,0 +1,135 @@
+---
+interface Props {
+  showContact?: boolean;
+}
+const { showContact = true } = Astro.props;
+
+const CONTACT_URL =
+  'https://docs.google.com/forms/d/e/1FAIpQLSelWaegh7DgBhQTTpjMn9EEuv5BH91nqlxNjvp2gBtHboSSpA/viewform?usp=preview';
+---
+
+<header class="header">
+  <div class:list={['header-inner', showContact ? 'header-inner--nav' : 'header-inner--logo']}>
+    <p class="header-logo"><a href="/">sono's portfolio</a></p>
+    {
+      showContact && (
+        <a href={CONTACT_URL} target="_blank" rel="noopener noreferrer" class="contact-btn">
+          <span class="material-symbols-rounded contact-icon" aria-hidden="true">
+            mail
+          </span>
+          <span class="contact-label">お問い合わせ</span>
+        </a>
+      )
+    }
+  </div>
+</header>
+
+<style>
+  .header {
+    position: sticky;
+    top: 32px;
+    z-index: 50;
+  }
+
+  .header-inner {
+    width: calc(100% - 32px);
+    max-width: var(--container);
+    margin-inline: auto;
+    padding-inline: 24px;
+    border-radius: 8px;
+    background-color: var(--surface-header);
+    border: var(--surface-border);
+    backdrop-filter: var(--surface-header-filter);
+    -webkit-backdrop-filter: var(--surface-header-filter);
+    box-shadow: var(--shadow-raised);
+  }
+
+  .header-inner--nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    padding-block: 24px;
+  }
+
+  .header-inner--logo {
+    padding-block: 16px;
+  }
+
+  .header-logo {
+    font-family: var(--font-display);
+    font-weight: 700;
+    letter-spacing: 0.02em;
+  }
+
+  .contact-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 10px 16px;
+    border-radius: 8px;
+    background: var(--button);
+    color: var(--on-button);
+    border: 1px solid var(--button);
+    box-shadow: var(--shadow-raised-sm);
+    letter-spacing: 0.08em;
+    line-height: 1;
+    white-space: nowrap;
+    transition:
+      background-color 0.2s ease,
+      color 0.2s ease,
+      box-shadow 0.2s ease;
+  }
+
+  .contact-icon {
+    font-size: 1.2em;
+  }
+
+  .contact-btn:hover {
+    background: #fff;
+    color: var(--button);
+  }
+
+  .contact-btn:active {
+    box-shadow: inset 1px 1px 3px rgb(0 0 0 / 25%);
+  }
+
+  @media (max-width: 767px) {
+    .header {
+      top: 16px;
+    }
+
+    .header-inner {
+      width: calc(100% - 16px);
+      padding-inline: 16px;
+    }
+
+    .header-inner--nav {
+      gap: 12px;
+      padding-block: 20px;
+    }
+
+    .header-inner--nav .header-logo {
+      font-size: 16px;
+    }
+
+    .contact-btn {
+      padding: 8px;
+      font-size: 12px;
+    }
+
+    .contact-icon {
+      font-size: 20px;
+    }
+
+    .contact-label {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      white-space: nowrap;
+    }
+  }
+</style>
