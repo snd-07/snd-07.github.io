@@ -1,0 +1,57 @@
+---
+import { WORK_STATUS } from '../data/site';
+
+const label = {
+  available: 'ご依頼受付中',
+  busy: '現在立て込み中',
+  closed: 'ご依頼受付停止中',
+}[WORK_STATUS.state];
+---
+
+<p class={`work-status work-status--${WORK_STATUS.state}`}>
+  <span class="work-status__dot"></span>{label}<span class="work-status__sep" aria-hidden="true"></span>{WORK_STATUS.updatedAt} 更新
+</p>
+
+<style>
+  .work-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    width: fit-content;
+    font-family: var(--font-mono);
+    font-size: 13px;
+    letter-spacing: 0.04em;
+    color: var(--text-sub);
+  }
+
+  .work-status__sep {
+    display: block;
+    flex-shrink: 0;
+    width: 12px;
+    height: 1px;
+    background: var(--text-muted);
+  }
+
+  .work-status__dot {
+    display: block;
+    flex-shrink: 0;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+  }
+
+  .work-status--available .work-status__dot {
+    background-color: #22c55e;
+    box-shadow: 0 0 0 3px rgb(34 197 94 / 20%);
+  }
+
+  .work-status--busy .work-status__dot {
+    background-color: #eab308;
+    box-shadow: 0 0 0 3px rgb(234 179 8 / 20%);
+  }
+
+  .work-status--closed .work-status__dot {
+    background-color: #ef4444;
+    box-shadow: 0 0 0 3px rgb(239 68 68 / 20%);
+  }
+</style>

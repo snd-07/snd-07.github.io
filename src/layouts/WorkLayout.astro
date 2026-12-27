@@ -102,15 +102,6 @@ const { title, docTitle = title, meta } = Astro.props;
     text-decoration: underline;
   }
 
-  .work :global(.section-img) {
-    display: block;
-    max-width: 100%;
-    height: auto;
-    margin-top: 48px;
-    border-radius: 8px;
-    box-shadow: var(--shadow-raised);
-  }
-
   .work :global(.bullet-list) {
     margin-top: 32px;
     padding-left: 1.5em;
@@ -149,10 +140,12 @@ const { title, docTitle = title, meta } = Astro.props;
       color 0.2s ease;
   }
 
-  .back-link:hover {
-    background: var(--button);
-    border-color: var(--button);
-    color: var(--on-button);
+  @media (hover: hover) {
+    .back-link:hover {
+      background: var(--button);
+      border-color: var(--button);
+      color: var(--on-button);
+    }
   }
 
   @media (min-width: 768px) {

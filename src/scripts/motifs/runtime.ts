@@ -161,19 +161,14 @@ export function runMotif(root: HTMLElement, canvas: HTMLCanvasElement, def: Moti
   const motif = def.build(inner, mulberry32(7));
 
   let time = 0;
-  let hover = 0;
-  let hovering = false;
   let prevGather = 0;
   let releasing = false;
   let view = reduceMotion ? 1 : 0;
-  const pointer = new THREE.Vector2();
-  const tilt = new THREE.Vector2();
 
   function update(dt: number) {
     time += dt;
-    hover += ((hovering ? 1 : 0) - hover) * Math.min(1, dt / 300);
     const cycleTime = time % cycle;
-    const gather = reduceMotion ? 1 : Math.max(gatherAt(cycleTime, tm), hover);
+    const gather = reduceMotion ? 1 : gatherAt(cycleTime, tm);
     if (gather < prevGather - 1e-6) releasing = true;
     else if (gather > prevGather + 1e-6) releasing = false;
     prevGather = gather;
@@ -181,12 +176,11 @@ export function runMotif(root: HTMLElement, canvas: HTMLCanvasElement, def: Moti
     motif.update({ time, dt, gather, releasing, cycleTime, timing: tm });
 
     view += (gather - view) * Math.min(1, dt / 600);
-    tilt.lerp(pointer, Math.min(1, dt / 400));
     const [mx, my, mz] = def.messyRotation;
     const [ax, ay, az] = def.alignedRotation;
     outer.rotation.set(
-      mx + (ax - mx) * view + tilt.y * 0.12,
-      my + (ay - my) * view + tilt.x * 0.2,
+      mx + (ax - mx) * view,
+      my + (ay - my) * view,
       mz + (az - mz) * view,
     );
   }
@@ -216,13 +210,6 @@ export function runMotif(root: HTMLElement, canvas: HTMLCanvasElement, def: Moti
 
   if (reduceMotion) return;
 
-  root.addEventListener('pointerenter', () => (hovering = true));
-  root.addEventListener('pointerleave', () => (hovering = false));
-  window.addEventListener(
-    'pointermove',
-    (e) => pointer.set((e.clientX / window.innerWidth) * 2 - 1, (e.clientY / window.innerHeight) * 2 - 1),
-    { passive: true },
-  );
 
   let visible = true;
   let raf = 0;
