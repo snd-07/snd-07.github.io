@@ -36,6 +36,80 @@
     ]
   },
   {
+    "title": "自動翻訳・多言語サイトに対応したUIデザインをしよう",
+    "href": "https://qiita.com/snd-07/items/13359e81663a21ab3e09",
+    "image": "blogs/qiita_16.jpg",
+    "label": "寄稿記事",
+    "year": "2026",
+    "description": "ブラウザの自動翻訳で画面が崩れるパターンと、多言語に耐えられるUIデザイン・実装の工夫をまとめました。",
+    "tags": [
+      "UIデザイン",
+      "CSS",
+      "コーディング"
+    ]
+  },
+  {
+    "title": "Webデザイナーのための3Dとジェネラティブ表現のツール　〜AIがいれば手が届く〜",
+    "href": "https://qiita.com/snd-07/items/fa094a99166843a935cb",
+    "image": "blogs/qiita_15.jpg",
+    "label": "寄稿記事",
+    "year": "2026",
+    "description": "3Dやジェネラティブな表現を、AIの力を借りてWebデザインに取り入れるためのツールを紹介しました。",
+    "tags": [
+      "AI",
+      "ビジュアルデザイン"
+    ]
+  },
+  {
+    "title": "コンポーネントの自由度は、どこまで許すべきか",
+    "href": "https://qiita.com/snd-07/items/2534d013a99b08dc0389",
+    "image": "blogs/qiita_14.jpg",
+    "label": "寄稿記事",
+    "year": "2026",
+    "description": "UIコンポーネントのカスタマイズをどこまで許すか、共通化とのバランスを考えました。",
+    "tags": [
+      "UIデザイン",
+      "デザイン論"
+    ]
+  },
+  {
+    "title": "AIで作ったUIにもうひと手間！使いやすさを上げるフィードバックの工夫",
+    "href": "https://qiita.com/snd-07/items/4b84abf35f333d9d422f",
+    "image": "blogs/qiita_13.jpg",
+    "label": "寄稿記事",
+    "year": "2026",
+    "description": "ユーザーの想定外の操作もふまえて、AIで作ったUIの使いやすさを上げるフィードバックの工夫をまとめました。",
+    "tags": [
+      "AI",
+      "UIデザイン"
+    ]
+  },
+  {
+    "title": "AIが作ったプロダクトに足りないもの。UIデザイナーはここを見ている",
+    "href": "https://qiita.com/snd-07/items/5081e94a19e154065733",
+    "image": "blogs/qiita_12.jpg",
+    "label": "寄稿記事",
+    "year": "2026",
+    "description": "AIが作ったプロダクトで起きがちな画面ごとのバラつきと、UIデザイナーが見ているポイントをまとめました。",
+    "tags": [
+      "AI",
+      "UIデザイン"
+    ]
+  },
+  {
+    "title": "動くグラフィック、どの技術で作る？ CSS・SVG・Canvas・WebGL比較",
+    "href": "https://qiita.com/snd-07/items/92f3555ca5b954c69a1b",
+    "image": "blogs/qiita_11.jpg",
+    "label": "寄稿記事",
+    "year": "2026",
+    "description": "動きのあるビジュアルを作るときのCSS・SVG・Canvas・WebGLの特徴と使い分けを比較しました。",
+    "tags": [
+      "CSS",
+      "ビジュアルデザイン",
+      "コーディング"
+    ]
+  },
+  {
     "title": "AIが作るデザインを「うちのサイトっぽく」するためにやっていること",
     "href": "https://qiita.com/snd-07/items/92e6532a171038ed7b1b",
     "image": "blogs/qiita_10.jpg",
@@ -127,7 +201,7 @@
     "href": "https://qiita.com/snd-07/items/ad3226432815bbda5afc",
     "image": "blogs/qiita_03.png",
     "label": "寄稿記事",
-    "year": "2024",
+    "year": "2022",
     "description": "歴史あるプロダクトのデザイン負債と向き合うための考え方と、解消へのアプローチをまとめました。",
     "tags": [
       "デザイン論",
@@ -140,7 +214,7 @@
     "href": "https://qiita.com/snd-07/items/39388d5fd4bab10c0ee9",
     "image": "blogs/qiita_02.png",
     "label": "寄稿記事",
-    "year": "2024",
+    "year": "2023",
     "description": "オレンジ色はコントラスト比の確保が難しい色。アクセシビリティの観点から実際に検証しました。",
     "tags": [
       "アクセシビリティ",
