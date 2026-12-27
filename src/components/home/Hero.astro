@@ -17,7 +17,7 @@ const statusLabel = {
     <h1 class="hero-title">sono's <br />portfolio</h1>
     <p class="hero-text">名古屋市在住のWebデザイナー、<br class="sp-only" />sonoのポートフォリオです。</p>
     <p class={`work-status work-status--${status.state}`}>
-      <span class="work-status__dot"></span>{statusLabel}<span class="work-status__sep">—</span>{status.updatedAt} 更新
+      <span class="work-status__dot"></span>{statusLabel}<span class="work-status__sep" aria-hidden="true"></span>{status.updatedAt} 更新
     </p>
   </div>
   <div class="hero-visual">
@@ -76,7 +76,11 @@ const statusLabel = {
   }
 
   .work-status__sep {
-    color: var(--text-muted);
+    display: block;
+    flex-shrink: 0;
+    width: 12px;
+    height: 1px;
+    background: var(--text-muted);
   }
 
   .work-status__dot {
