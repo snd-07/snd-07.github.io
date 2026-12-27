@@ -1,24 +1,15 @@
 ---
 import HeroMotif from '../HeroMotif.astro';
-
-const status = {
-  state: 'available' as 'available' | 'busy' | 'closed',
-  updatedAt: '2026.12',
-};
-const statusLabel = {
-  available: 'ご依頼受付中',
-  busy: '現在立て込み中',
-  closed: 'ご依頼受付停止中',
-}[status.state];
+import WorkStatus from '../WorkStatus.astro';
 ---
 
 <section class="hero">
   <div class="hero-copy">
     <h1 class="hero-title">sono's <br />portfolio</h1>
     <p class="hero-text">名古屋市在住のWebデザイナー、<br class="sp-only" />sonoのポートフォリオです。</p>
-    <p class={`work-status work-status--${status.state}`}>
-      <span class="work-status__dot"></span>{statusLabel}<span class="work-status__sep" aria-hidden="true"></span>{status.updatedAt} 更新
-    </p>
+    <div class="hero-status">
+      <WorkStatus />
+    </div>
   </div>
   <div class="hero-visual">
     <HeroMotif />
@@ -63,47 +54,8 @@ const statusLabel = {
     word-break: auto-phrase;
   }
 
-  .work-status {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    width: fit-content;
+  .hero-status {
     margin-top: 20px;
-    font-family: var(--font-mono);
-    font-size: 13px;
-    letter-spacing: 0.04em;
-    color: var(--text-sub);
-  }
-
-  .work-status__sep {
-    display: block;
-    flex-shrink: 0;
-    width: 12px;
-    height: 1px;
-    background: var(--text-muted);
-  }
-
-  .work-status__dot {
-    display: block;
-    flex-shrink: 0;
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-  }
-
-  .work-status--available .work-status__dot {
-    background-color: #22c55e;
-    box-shadow: 0 0 0 3px rgb(34 197 94 / 20%);
-  }
-
-  .work-status--busy .work-status__dot {
-    background-color: #eab308;
-    box-shadow: 0 0 0 3px rgb(234 179 8 / 20%);
-  }
-
-  .work-status--closed .work-status__dot {
-    background-color: #ef4444;
-    box-shadow: 0 0 0 3px rgb(239 68 68 / 20%);
   }
 
   @media (min-width: 1000px) {

@@ -1,4 +1,6 @@
 ---
+import { CONTACT_URL } from '../data/site';
+
 const year = new Date().getFullYear();
 
 const links = [
@@ -9,30 +11,73 @@ const links = [
 ];
 ---
 
-<footer class="container footer">
-  <p>©{year} sono</p>
-  <ul class="footer-links">
-    {
-      links.map(({ label, href }) => (
-        <li>
-          <a href={href} target="_blank" rel="noopener noreferrer">
-            {label}
-          </a>
-        </li>
-      ))
-    }
-  </ul>
+<footer class="footer">
+  <div class="container footer-main">
+    <div class="footer-info">
+      <ul class="footer-links">
+        {
+          links.map(({ label, href }) => (
+            <li>
+              <a href={href} target="_blank" rel="noopener noreferrer">
+                {label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+      <p>©{year} sono</p>
+    </div>
+    <a href={CONTACT_URL} target="_blank" rel="noopener noreferrer" class="footer-contact">
+      <span class="material-symbols-rounded footer-contact-icon" aria-hidden="true">mail</span>
+      お問い合わせ
+    </a>
+  </div>
 </footer>
 
 <style>
   .footer {
+    padding-bottom: 32px;
+  }
+
+  .footer-main {
     display: flex;
     justify-content: space-between;
-    padding-block: 24px;
+    align-items: center;
+    gap: 24px;
+    padding-top: 32px;
     border-top: 1px solid var(--line);
+  }
+
+  .footer-info {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
     font-size: 12px;
     letter-spacing: 0.02em;
     color: var(--text-muted);
+  }
+
+  .footer-contact {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 14px 28px;
+    border: 1px solid var(--button);
+    border-radius: 8px;
+    background: var(--button);
+    color: var(--on-button);
+    letter-spacing: 0.08em;
+    line-height: 1;
+    white-space: nowrap;
+    transition:
+      background-color 0.2s ease,
+      color 0.2s ease;
+  }
+
+  .footer-contact-icon {
+    font-size: 1.2em;
   }
 
   .footer-links {
@@ -53,6 +98,11 @@ const links = [
   }
 
   @media (hover: hover) {
+    .footer-contact:hover {
+      background: #fff;
+      color: var(--button);
+    }
+
     .footer-links a:hover {
       color: var(--accent-text);
       text-decoration-color: var(--accent);
@@ -61,10 +111,15 @@ const links = [
   }
 
   @media (max-width: 767px) {
-    .footer {
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 12px;
+    .footer-main {
+      flex-direction: column-reverse;
+      align-items: stretch;
+      gap: 28px;
+      padding-top: 28px;
+    }
+
+    .footer-contact {
+      width: 100%;
     }
 
     .footer-links {

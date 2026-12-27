@@ -1,11 +1,11 @@
 ---
+import { CONTACT_URL } from '../data/site';
+
 interface Props {
   showContact?: boolean;
 }
-const { showContact = true } = Astro.props;
 
-const CONTACT_URL =
-  'https://docs.google.com/forms/d/e/1FAIpQLSelWaegh7DgBhQTTpjMn9EEuv5BH91nqlxNjvp2gBtHboSSpA/viewform?usp=preview';
+const { showContact = true } = Astro.props;
 ---
 
 <header class="header">
@@ -94,6 +94,12 @@ const CONTACT_URL =
 
   .contact-btn:active {
     box-shadow: inset 1px 1px 3px rgb(0 0 0 / 25%);
+  }
+
+  @media (min-width: 768px) and (max-width: 1023px) {
+    .header-inner {
+      width: calc(100% - 64px);
+    }
   }
 
   @media (max-width: 767px) {
