@@ -1,5 +1,6 @@
 ---
 import WorkLayout from '../layouts/WorkLayout.astro';
+import WorkImage from '../components/WorkImage.astro';
 import thumbnail from '../assets/atsuiyo/thumbnail.png';
 import details from '../assets/atsuiyo/atsuiyo_details.png';
 import information from '../assets/atsuiyo/atsuiyo_information.png';
@@ -22,7 +23,7 @@ import flow from '../assets/atsuiyo/atsuiyo_flow.png';
     <p class="body-text">
       エンジニア2人、デザイナー1人（自身）の3人チームで参加し、子供やペットの体調管理アプリ「あついよアラート」を開発しました。
     </p>
-    <img src={thumbnail.src} width={thumbnail.width} height={thumbnail.height} class="section-img" alt="あついよアラートのアプリ画面" />
+    <WorkImage src={thumbnail} alt="あついよアラートのアプリ画面" />
   </section>
 
   <section class="section">
@@ -47,7 +48,7 @@ import flow from '../assets/atsuiyo/atsuiyo_flow.png';
       </li>
       <li class="bullet-item">温度や対象（子供・ペット）に応じて、適切な対処方法やアドバイスを提供します。</li>
     </ul>
-    <img src={details.src} width={details.width} height={details.height} class="section-img" alt="あついよアラートの仕様" />
+    <WorkImage src={details} alt="あついよアラートの仕様" />
   </section>
 
   <section class="section">
@@ -61,7 +62,7 @@ import flow from '../assets/atsuiyo/atsuiyo_flow.png';
       </li>
       <li class="bullet-item">Figmaを活用し、メンバーの共通認識がとれるよう仕様の整理・機能の統一を図りました。</li>
     </ul>
-    <img src={information.src} width={information.width} height={information.height} class="section-img" alt="Figmaで整理した仕様" />
+    <WorkImage src={information} alt="Figmaで整理した仕様" />
 
     <h3 class="sub-heading">デザイン</h3>
     <p class="body-text">デザインコンセプト：大事な存在の「代弁者」をふまえてデザインを工夫しました。</p>
@@ -82,7 +83,7 @@ import flow from '../assets/atsuiyo/atsuiyo_flow.png';
       <li class="bullet-item">「少し暑いよ」など、本人目線でのメッセージ</li>
       <li class="bullet-item">アプリ利用者（保護者・飼い主）「いつもありがとう」といった感謝のメッセージも表示しました。</li>
     </ul>
-    <img src={flow.src} width={flow.width} height={flow.height} class="section-img" alt="温度に応じて変わる画面とメッセージ" />
+    <WorkImage src={flow} alt="温度に応じて変わる画面とメッセージ" />
 
     <h3 class="sub-heading">スタイリング開発</h3>
     <p class="body-text">ReactNativeにて、スタイリング開発を行いました。</p>

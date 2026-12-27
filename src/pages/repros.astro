@@ -1,5 +1,6 @@
 ---
 import WorkLayout from '../layouts/WorkLayout.astro';
+import WorkImage from '../components/WorkImage.astro';
 import summary from '../assets/repros/repros_summary.png';
 ---
 
@@ -17,7 +18,7 @@ import summary from '../assets/repros/repros_summary.png';
     <p class="body-text">
       教室の案内資料・いただいたコンテンツ構成をベースに、デザインの作成・HTMLコーディングを行いました。
     </p>
-    <img src={summary.src} width={summary.width} height={summary.height} class="section-img" alt="Re:ProSのランディングページ" />
+    <WorkImage src={summary} alt="Re:ProSのランディングページ" />
   </section>
 
   <section class="section">

@@ -1,5 +1,6 @@
 ---
 import WorkLayout from '../layouts/WorkLayout.astro';
+import WorkImage from '../components/WorkImage.astro';
 import thumbnail from '../assets/minStudy/thumbnail.png';
 import flow from '../assets/minStudy/min_flow.png';
 ---
@@ -18,7 +19,7 @@ import flow from '../assets/minStudy/min_flow.png';
     <p class="body-text">
       作って学べる、解いて学べる、「みんなのスタディ」というサービスをリリースしました。<br />簡単にクイズを作ることができたり、他のユーザーが作成したクイズを解くことができるサービスです。
     </p>
-    <img src={thumbnail.src} width={thumbnail.width} height={thumbnail.height} class="section-img" alt="みんなのスタディのサービス画面" />
+    <WorkImage src={thumbnail} alt="みんなのスタディのサービス画面" />
   </section>
 
   <section class="section">
@@ -37,7 +38,7 @@ import flow from '../assets/minStudy/min_flow.png';
     <p class="body-text">
       素早く操作できるように、できるだけクリックやタップの回数を減らし、直感的な設計にこだわっています。これにより、学習体験を中断するこなく快適に進められるよう配慮しています。
     </p>
-    <img src={flow.src} width={flow.width} height={flow.height} class="section-img" alt="問題の作成から解答までの画面の流れ" />
+    <WorkImage src={flow} alt="問題の作成から解答までの画面の流れ" />
 
     <h3 class="sub-heading">React開発</h3>
     <p class="body-text">
