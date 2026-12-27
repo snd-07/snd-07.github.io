@@ -165,6 +165,8 @@ const tags = [...new Set(items.flatMap((work) => work.tags))];
   .filter-btn--tag.active::before {
     content: 'check';
     color: var(--accent);
+    font-size: 16px;
+    font-weight: 700;
   }
 
   .work-list {
@@ -194,7 +196,7 @@ const tags = [...new Set(items.flatMap((work) => work.tags))];
     }
 
     .work-list {
-      gap: 24px;
+      gap: 12px;
     }
   }
 </style>

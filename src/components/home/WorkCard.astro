@@ -43,7 +43,7 @@ const isExternal = work.href.startsWith('http');
         {work.tags.map((tag) => <li>#{tag}</li>)}
       </ul>
       <p class="card-year">{work.year}</p>
-      <span class="card-arrow" aria-hidden="true">→</span>
+      <span class="material-symbols-rounded card-arrow" aria-hidden="true">arrow_forward</span>
     </div>
   </a>
 </li>
@@ -157,6 +157,7 @@ const isExternal = work.href.startsWith('http');
     -webkit-backdrop-filter: var(--surface-filter);
     box-shadow: var(--shadow-raised-sm);
     color: var(--text);
+    font-size: 16px;
     transition:
       background-color 0.25s ease,
       border-color 0.25s ease,
@@ -183,13 +184,60 @@ const isExternal = work.href.startsWith('http');
   }
 
   @media (max-width: 767px) {
+    .card a {
+      display: grid;
+      grid-template-columns: 1fr 96px;
+      grid-template-areas:
+        'head thumb'
+        'desc desc'
+        'tags tags'
+        'year year';
+      align-items: start;
+      gap: 8px 12px;
+      padding: 16px 12px 14px 14px;
+    }
+
     .card-body {
-      gap: 12px;
-      padding: 16px 16px 28px;
+      display: contents;
+    }
+
+    .card-thumb {
+      grid-area: thumb;
+      padding: 0;
+    }
+
+    .card-head {
+      grid-area: head;
+      gap: 6px;
+    }
+
+    .card-label {
+      padding: 4px 8px;
+      font-size: 11px;
     }
 
     .card-title {
-      font-size: 16px;
+      font-size: 14px;
+    }
+
+    .card-desc {
+      grid-area: desc;
+      font-size: 11px;
+    }
+
+    .card-tags {
+      grid-area: tags;
+      margin-top: 0;
+      font-size: 11px;
+    }
+
+    .card-year {
+      grid-area: year;
+      font-size: 11px;
+    }
+
+    .card-arrow {
+      display: none;
     }
   }
 </style>
