@@ -165,18 +165,20 @@ const isExternal = work.href.startsWith('http');
       box-shadow 0.25s ease;
   }
 
-  .card:has(a:hover) {
-    box-shadow: var(--shadow-raised-hover);
-  }
+  @media (hover: hover) {
+    .card:has(a:hover) {
+      box-shadow: var(--shadow-raised-hover);
+    }
 
-  .card:has(a:hover) .card-img {
-    transform: scale(1.04);
-  }
+    .card:has(a:hover) .card-img {
+      transform: scale(1.04);
+    }
 
-  .card:has(a:hover) .card-arrow {
-    background: var(--button);
-    border-color: var(--button);
-    color: var(--on-button);
+    .card:has(a:hover) .card-arrow {
+      background: var(--button);
+      border-color: var(--button);
+      color: var(--on-button);
+    }
   }
 
   .card a:active .card-arrow {

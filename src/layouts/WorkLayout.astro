@@ -140,10 +140,12 @@ const { title, docTitle = title, meta } = Astro.props;
       color 0.2s ease;
   }
 
-  .back-link:hover {
-    background: var(--button);
-    border-color: var(--button);
-    color: var(--on-button);
+  @media (hover: hover) {
+    .back-link:hover {
+      background: var(--button);
+      border-color: var(--button);
+      color: var(--on-button);
+    }
   }
 
   @media (min-width: 768px) {

@@ -52,10 +52,12 @@ const links = [
       text-underline-offset 0.2s ease;
   }
 
-  .footer-links a:hover {
-    color: var(--accent-text);
-    text-decoration-color: var(--accent);
-    text-underline-offset: 5px;
+  @media (hover: hover) {
+    .footer-links a:hover {
+      color: var(--accent-text);
+      text-decoration-color: var(--accent);
+      text-underline-offset: 5px;
+    }
   }
 
   @media (max-width: 767px) {

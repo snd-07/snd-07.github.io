@@ -5,6 +5,21 @@ import WorkCard, { type Work } from './WorkCard.astro';
 const items = works as Work[];
 const categories = [...new Set(items.map((work) => work.label))];
 const tags = [...new Set(items.flatMap((work) => work.tags))];
+
+const TAG_GROUPS = [
+  { label: 'デザイン', tags: ['Webデザイン', 'UIデザイン', 'アプリデザイン', 'ビジュアルデザイン'] },
+  { label: '実装', tags: ['コーディング', 'CSS'] },
+  { label: '考え方', tags: ['デザインプロセス', 'デザイン論', 'アクセシビリティ'] },
+  { label: 'その他', tags: ['AI', 'ハッカソン'] },
+];
+const grouped = new Set(TAG_GROUPS.flatMap((group) => group.tags));
+const tagGroups = TAG_GROUPS.map((group) => ({
+  label: group.label,
+  tags: [
+    ...group.tags.filter((tag) => tags.includes(tag)),
+    ...(group.label === 'その他' ? tags.filter((tag) => !grouped.has(tag)) : []),
+  ],
+})).filter((group) => group.tags.length > 0);
 ---
 
 <section class="works">
@@ -24,42 +39,59 @@ const tags = [...new Set(items.flatMap((work) => work.tags))];
         }
       </ul>
     </div>
-    <div class="filter-group">
+    <div class="filter-group filter-group--tags">
       <p class="filter-group-label">タグ</p>
-      <ul class="filter-list">
+      <div class="tag-groups">
         {
-          tags.map((tag) => (
-            <li>
-              <button class="filter-btn filter-btn--tag active" data-tag={tag}>
-                #{tag}
-              </button>
-            </li>
+          tagGroups.map((group) => (
+            <div class="tag-group">
+              <p class="tag-group-label">{group.label}</p>
+              <ul class="filter-list">
+                {group.tags.map((tag) => (
+                  <li>
+                    <button class="filter-btn filter-btn--tag active" data-tag={tag}>
+                      #{tag}
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </div>
           ))
         }
-      </ul>
+      </div>
     </div>
   </div>
 
   <ul class="work-list" data-work-list>
     {items.map((work) => <WorkCard work={work} />)}
   </ul>
+  <div class="work-empty" role="status" data-work-empty hidden>
+    <span class="material-symbols-rounded work-empty-icon" aria-hidden="true">search_off</span>
+    <p class="work-empty-title">該当する作品がありません</p>
+    <p class="work-empty-text">カテゴリやタグを選び直してください</p>
+    <button class="work-empty-reset" type="button" data-filter-reset>絞り込みをリセット</button>
+  </div>
 </section>
 
 <script>
   const categoryBtns = document.querySelectorAll<HTMLButtonElement>('[data-category]');
   const tagBtns = document.querySelectorAll<HTMLButtonElement>('[data-tag]');
   const cards = document.querySelectorAll<HTMLElement>('[data-work-list] > [data-label]');
+  const empty = document.querySelector<HTMLElement>('[data-work-empty]');
 
   let activeCategory = 'all';
   const activeTags = new Set([...tagBtns].map((btn) => btn.dataset.tag!));
 
   function applyFilter() {
+    let visibleCount = 0;
     cards.forEach((card) => {
       const categoryMatch = activeCategory === 'all' || card.dataset.label === activeCategory;
       const cardTags = card.dataset.tags?.split(',').filter(Boolean) ?? [];
-      const tagMatch = activeTags.size === 0 || cardTags.some((tag) => activeTags.has(tag));
+      const tagMatch = cardTags.some((tag) => activeTags.has(tag));
       card.hidden = !(categoryMatch && tagMatch);
+      if (!card.hidden) visibleCount++;
     });
+    if (empty) empty.hidden = visibleCount > 0;
   }
 
   categoryBtns.forEach((btn) => {
@@ -68,6 +100,16 @@ const tags = [...new Set(items.flatMap((work) => work.tags))];
       categoryBtns.forEach((b) => b.classList.toggle('active', b === btn));
       applyFilter();
     });
+  });
+
+  document.querySelector('[data-filter-reset]')?.addEventListener('click', () => {
+    activeCategory = 'all';
+    categoryBtns.forEach((b) => b.classList.toggle('active', b.dataset.category === 'all'));
+    tagBtns.forEach((b) => {
+      activeTags.add(b.dataset.tag!);
+      b.classList.add('active');
+    });
+    applyFilter();
   });
 
   tagBtns.forEach((btn) => {
@@ -87,20 +129,60 @@ const tags = [...new Set(items.flatMap((work) => work.tags))];
     display: flex;
     flex-direction: column;
     gap: 12px;
-    margin-top: 52px;
+    margin-top: 40px;
   }
 
   .filter-group {
     display: grid;
-    grid-template-columns: 48px 1fr;
+    grid-template-columns: 64px 1fr;
     align-items: center;
     gap: 8px;
   }
 
   .filter-group-label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
     font-family: var(--font-mono);
     font-size: 12px;
+    font-weight: 500;
     letter-spacing: 0.06em;
+    color: var(--text);
+    white-space: nowrap;
+  }
+
+  .filter-group-label::before {
+    content: '';
+    flex-shrink: 0;
+    width: 6px;
+    height: 6px;
+    border-radius: 2px;
+    background: var(--marker);
+  }
+
+  .filter-group--tags {
+    align-items: start;
+  }
+
+  .filter-group--tags .filter-group-label {
+    padding-top: 6px;
+  }
+
+  .tag-groups {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .tag-group {
+    display: grid;
+    grid-template-columns: 64px 1fr;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .tag-group-label {
+    font-size: 11px;
     color: var(--text-muted);
   }
 
@@ -128,8 +210,10 @@ const tags = [...new Set(items.flatMap((work) => work.tags))];
       color 0.2s ease;
   }
 
-  .filter-btn:hover {
-    color: var(--accent-text);
+  @media (hover: hover) {
+    .filter-btn:hover {
+      color: var(--accent-text);
+    }
   }
 
   .filter-btn.active {
@@ -176,6 +260,70 @@ const tags = [...new Set(items.flatMap((work) => work.tags))];
     margin-top: 52px;
   }
 
+  .work-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 52px;
+    padding: 48px 24px;
+    border-radius: 8px;
+    background: var(--surface);
+    border: var(--surface-border);
+    backdrop-filter: var(--surface-filter);
+    -webkit-backdrop-filter: var(--surface-filter);
+    box-shadow: var(--shadow-raised);
+    text-align: center;
+  }
+
+  .work-empty[hidden] {
+    display: none;
+  }
+
+  .work-empty-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: var(--label-bg);
+    color: var(--text-sub);
+    font-size: 28px;
+  }
+
+  .work-empty-title {
+    margin-top: 20px;
+    font-size: 16px;
+    font-weight: 700;
+  }
+
+  .work-empty-text {
+    margin-top: 8px;
+    font-size: 13px;
+    color: var(--text-sub);
+  }
+
+  .work-empty-reset {
+    margin-top: 24px;
+    padding: 10px 20px;
+    border: 1px solid var(--button);
+    border-radius: 8px;
+    background: var(--button);
+    color: var(--on-button);
+    font-size: 13px;
+    letter-spacing: 0.06em;
+    transition:
+      background-color 0.2s ease,
+      color 0.2s ease;
+  }
+
+  @media (hover: hover) {
+    .work-empty-reset:hover {
+      background: #fff;
+      color: var(--button);
+    }
+  }
+
   @media (min-width: 768px) {
     .work-list {
       grid-template-columns: repeat(3, 1fr);
@@ -191,8 +339,47 @@ const tags = [...new Set(items.flatMap((work) => work.tags))];
       grid-template-columns: 1fr;
     }
 
+    .filter-group--tags {
+      margin-top: 12px;
+    }
+
+    .filter-group--tags .filter-group-label {
+      padding-top: 0;
+    }
+
+    .tag-group {
+      grid-template-columns: 1fr;
+      gap: 2px;
+    }
+
     .filter-btn {
       padding: 6px 12px;
+      white-space: nowrap;
+      background: rgb(255 255 255 / 85%);
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+    }
+
+    .tag-groups,
+    .tag-group {
+      min-width: 0;
+    }
+
+    .filter-list {
+      min-width: 0;
+      flex-wrap: nowrap;
+      margin: -4px -16px;
+      padding: 4px 16px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .filter-list::-webkit-scrollbar {
+      display: none;
+    }
+
+    .filter-list > li {
+      flex-shrink: 0;
     }
 
     .work-list {
